@@ -1,13 +1,13 @@
 /**
- * Content model for the whole site and the three CVs.
+ * Content model for the whole site and the two CVs.
  *
  * Rule: nothing here may be invented. A fact is either backed by a source
  * (a repository, a README Abraham wrote, his own statement) or it is left
  * out and listed in CONTENT_VERIFICATION.md.
  */
 
-/** The three ways a visitor can read the site. One identity, three emphases. */
-export type Lens = "ai-tech" | "product" | "marketing";
+/** The two ways a visitor can read the site. One identity, two emphases. */
+export type Lens = "ai-tech" | "product";
 
 export type EvidenceStatus =
   | "verified" // checked against a repository or other artefact
@@ -47,7 +47,7 @@ export type Experience = {
 
 export type ProjectStatus = "concept" | "in-progress" | "prototype" | "deployed" | "archived";
 
-export type ProjectCategory = "ai-tech" | "product" | "project-engineering" | "technical-marketing";
+export type ProjectCategory = "ai-tech" | "product" | "project-engineering";
 
 export type FlowStep = { label: string; note?: string; built: boolean };
 

@@ -26,12 +26,11 @@ export default function OpenGraphImage() {
           {profile.name}
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 76, lineHeight: 1.05, letterSpacing: -3 }}>
-          <span>I build with technology,</span>
-          <span style={{ color: "#8f8e85" }}>think in products, and turn</span>
-          <span style={{ color: "#8f8e85" }}>complex ideas into useful solutions.</span>
+          <span>I build with technology</span>
+          <span style={{ color: "#8f8e85" }}>and think in products.</span>
         </div>
         <div style={{ display: "flex", fontSize: 24, color: "#c5f235", letterSpacing: 2 }}>
-          AI & TECHNOLOGY · PRODUCT & ENGINEERING · TECHNICAL MARKETING
+          AI & TECHNOLOGY · PRODUCT & ENGINEERING
         </div>
       </div>
     ),

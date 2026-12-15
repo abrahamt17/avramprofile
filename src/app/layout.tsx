@@ -19,7 +19,7 @@ const instrument = Instrument_Serif({
 });
 
 const description =
-  "Abraham Tikuye builds with technology, thinks in products, and helps turn complex ideas into useful solutions. Software and AI, product, and technical communication.";
+  "Abraham Tikuye builds with technology and thinks in products. Software and AI, product and engineering management.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

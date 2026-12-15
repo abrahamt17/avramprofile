@@ -15,13 +15,11 @@ export const projects: Project[] = [
         "The secure foundation of a product many companies can share, with access rules enforced and tested at the database level.",
       product:
         "A product specification and phased roadmap for a new kind of risk, with Phase 1 built and the rest honestly marked as planned.",
-      marketing:
-        "Explaining an emerging problem, AI agent risk, to European organisations without overstating what the product does.",
     },
     status: "in-progress",
     statusNote: "Phase 1 built",
     featured: true,
-    categories: ["ai-tech", "product", "project-engineering", "technical-marketing"],
+    categories: ["ai-tech", "product", "project-engineering"],
     problem:
       "AI agents are starting to act on their own: sending messages, moving data, calling tools. That creates operational, financial, security and liability risk that most organisations cannot yet describe, let alone assess or insure. There is no shared record of which agents exist, who owns them, or what they are allowed to do.",
     users: [
@@ -130,13 +128,11 @@ export const projects: Project[] = [
         "A working MVP I built alone: two portals, a learning academy, and an AI tutor with strict limits on what it may say.",
       product:
         "I led a team of three from idea to pitch: product plan, a deliberately narrow MVP, and a business case with pricing and a financial plan.",
-      marketing:
-        "A pitch that explains a specialised product to students, schools and psychologists without claiming to be first, unique or clinical.",
     },
     status: "prototype",
     statusNote: "Working prototype, not deployed",
     featured: true,
-    categories: ["ai-tech", "product", "project-engineering", "technical-marketing"],
+    categories: ["ai-tech", "product", "project-engineering"],
     problem:
       "Becoming a pilot is an expensive bet, and psychological assessment decides who gets through. A student is tested when they enter flight school and again before an airline lets them fly. In the 18 to 24 months between, stress, workload and decision-making all get harder, and most students prepare alone, with no structured professional feedback. AeroMind fills that middle: a qualified psychologist reviews the student, and the approved recommendations become a learning plan.",
     users: ["Aspiring and student pilots in Europe", "Aviation psychology professionals"],
@@ -256,8 +252,6 @@ export const projects: Project[] = [
         "A working application covering campaigns, creator payroll, escrow and batch payouts, with a documented data model.",
       product:
         "Business software built around one operational question: how do you pay creators fairly for measured performance?",
-      marketing:
-        "A product that sits inside marketing operations, where attribution, creator trust and payouts meet.",
     },
     status: "prototype",
     statusNote: "Prototype with a public demo",
@@ -328,6 +322,117 @@ export const projects: Project[] = [
       "Public repository file structure, README and dependency list, reviewed November 2026. Features are listed from the interface code present in the repository.",
   },
   {
+    id: "erasmus-upt",
+    name: "Erasmus@UPT",
+    role: "Developer and product, team project",
+    tagline: "An English-first assistant for incoming Erasmus+ students at Politehnica University of Timișoara.",
+    angle: {
+      "ai-tech":
+        "Course matching with Gemini embeddings and pgvector, plus a name-matching mode that needs no AI, so the core feature still works when the model is unavailable.",
+      product:
+        "One tool for a student's first weeks, replacing scattered PDFs, Romanian-only pages and WhatsApp groups, scoped down to one faculty to ship a working first phase.",
+    },
+    status: "deployed",
+    statusNote: "Phase 1 live",
+    featured: true,
+    categories: ["ai-tech", "product", "project-engineering"],
+    problem:
+      "Incoming Erasmus students at UPT have to choose courses that match their home university for the Learning Agreement, then handle paperwork and find their way in week one. The information is spread across PDFs, Romanian-only maps, more than ten separate faculty timetable sites and informal WhatsApp groups, and most of these students do not speak Romanian.",
+    users: [
+      "Incoming Erasmus+ students at UPT, Studies and Traineeships (KA131 and KA171)",
+      "Students hosted by the Faculty of Automation and Computers, the first faculty in scope",
+    ],
+    approach:
+      "Start with the course matcher, the part that decides the Learning Agreement. A student enters a home-university course by name, by topics, or by uploading its syllabus, and gets ranked UPT courses with the reason for each match and the facts from the official catalogue. Chosen courses go into a Learning Agreement draft that can be exported. The scope was narrowed to one faculty so that the first phase could be complete rather than wide.",
+    personalContribution: [
+      "Developer on a team project: Erasmus@UPT was built together with teammates in the original repository.",
+      "Worked on the product idea and scope: who the tool is for and what a student needs before arrival and in week one.",
+      "On my fork: fixed duplicate course saves, catalogue search treating % and _ as wildcards, a missing syllabus page that course links pointed to, and a course list whose database queries grew with every course.",
+      "Deployed the app on Vercel with a hosted Postgres database on Neon, in an EU region close to the users.",
+    ],
+    implementedFeatures: [
+      "Course matcher with two modes: topic similarity (Gemini embeddings and pgvector) and name similarity computed in code without AI",
+      "Syllabus upload: a PDF or image is read by Gemini to pre-fill the course form, and nothing is stored",
+      "Every match explained: shared topics, topics not covered at UPT, semester and ECTS",
+      "Catalogue of the 204 Automation and Computers courses from the 2026-27 Erasmus catalogue, with semester, ECTS and text filters",
+      "Learning Agreement draft with a 30-ECTS meter per semester, CSV export and a printable view",
+      "Resources: visa, residence permit, embassies and offices, each fact linked to an official UPT source",
+      "First-week guide: days, who to ask, buildings and rooms",
+    ],
+    plannedFeatures: [
+      "Personalised arrival checklist with saved progress",
+      "Schedule builder across study years with odd and even weeks, clash checks and .ics export",
+      "Campus map of buildings, dorms and services",
+      "The other UPT faculties",
+      "Real student accounts (the live demo uses one shared account)",
+      "Comparison against official UPT syllabi",
+    ],
+    technologies: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Postgres with pgvector",
+      "Drizzle ORM",
+      "Gemini API",
+      "Zod",
+      "Vitest",
+      "Docker",
+      "Vercel",
+      "Neon",
+    ],
+    decisions: [
+      {
+        title: "The AI ranks; the catalogue states the facts",
+        body: "ECTS, semester, faculty and the coordinator always come from the catalogue rows in the database, never from model output. The model only influences the order of the matches.",
+      },
+      {
+        title: "A matching mode that needs no AI",
+        body: "Name matching runs entirely in code. When the AI service is busy, the student is offered 'Match by name instead' rather than an error.",
+      },
+      {
+        title: "One faculty, done properly",
+        body: "Catalogues for several faculties were collected, but only Automation and Computers is imported. The other faculties are deferred to a later version, not deleted.",
+      },
+      {
+        title: "Semester placement is not editable",
+        body: "A course's winter or summer placement in the Learning Agreement draft always comes from its catalogue semester, so a student cannot build a draft that the faculty would reject on timing.",
+      },
+    ],
+    outcomes: [
+      "Phase 1, the course matcher, is built and deployed as a live demo with the full Automation and Computers catalogue.",
+      "Covered by automated tests for the matching, ECTS, CSV and upload rules.",
+      "The live demo has no real accounts: every visitor shares one demo student, so it is a demonstration, not a service for students yet.",
+    ],
+    learnings: [
+      "Matching by course name alone is weak; a topic list or the home syllabus gives far better matches, which is why the app asks for them.",
+      "Next: the arrival checklist, then the schedule builder.",
+    ],
+    flow: {
+      caption: "A student's journey. Solid steps are built; outlined steps are planned.",
+      steps: [
+        { label: "Home courses", note: "typed or uploaded", built: true },
+        { label: "Matches", note: "ranked, explained", built: true },
+        { label: "LA draft", note: "CSV, print", built: true },
+        { label: "Arrival checklist", built: false },
+        { label: "Schedule", note: ".ics export", built: false },
+        { label: "Campus map", built: false },
+      ],
+    },
+    boundaries: [
+      "Matches are suggestions, not official course equivalences. The faculty Erasmus coordinator gives final approval.",
+      "The Learning Agreement draft prepares the official Online Learning Agreement; it is not the agreement and is not signed.",
+      "Paperwork and arrival information comes only from official UPT sources, each linked.",
+    ],
+    links: [
+      { label: "Live site", url: "https://erasmus-upt.vercel.app/" },
+      { label: "Repository (my fork)", url: "https://github.com/abrahamt17/AI_bootcamp" },
+      { label: "Original team repository", url: "https://github.com/PaulFT5/AI_bootcamp" },
+    ],
+    evidenceStatus: "user-confirmation-needed",
+    source:
+      "Team repository (README, product notes, roadmap and source code), reviewed December 2026, and my fork with its commit history. My role on the original team is as I stated it; the fork's fixes and the deployment are verifiable.",
+  },
+  {
     id: "grievance-portal",
     name: "Grievance Portal Showcase",
     role: "Frontend developer",
@@ -335,7 +440,6 @@ export const projects: Project[] = [
     angle: {
       "ai-tech": "An operations interface for case handlers: queue table, search, pagination and case detail.",
       product: "An interface designed around how operations staff find and resolve a case.",
-      marketing: "A careful public showcase of internal work, using mock data only.",
     },
     status: "archived",
     statusNote: "Public showcase",
@@ -367,7 +471,6 @@ export const projects: Project[] = [
     angle: {
       "ai-tech": "Parsers for Telegram's JSON and HTML export formats, with tests, behind a small Express server.",
       product: "A small tool with one job: read your own exported chats, locally, without uploading them anywhere.",
-      marketing: "A privacy-first utility explained in one sentence.",
     },
     status: "prototype",
     statusNote: "Personal tool",
@@ -399,7 +502,6 @@ export const projects: Project[] = [
     angle: {
       "ai-tech": "State management and API calls for fetching, adding, editing and deleting.",
       product: "A compact exercise in the complete create, read, update and delete loop.",
-      marketing: "A simple app with a clear README.",
     },
     status: "deployed",
     statusNote: "Live",

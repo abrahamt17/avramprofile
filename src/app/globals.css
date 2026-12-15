@@ -134,19 +134,18 @@ body {
 }
 }
 
-/* ───────── Lens: one identity, three emphases ─────────
+/* ───────── Lens: one identity, two emphases ─────────
    The chosen lens lives on <html data-lens>. Everything below reacts in CSS,
    so there is no flash and no re-render when it changes. */
 [data-lens-show] {
   display: none;
 }
 [data-lens="ai-tech"] [data-lens-show="ai-tech"],
-[data-lens="product"] [data-lens-show="product"],
-[data-lens="marketing"] [data-lens-show="marketing"] {
+[data-lens="product"] [data-lens-show="product"] {
   display: revert;
 }
 
-/* The hero's three giant words. Each one is a button that picks a lens.
+/* The hero's two giant words. Each one is a button that picks a lens.
    The active word is solid; the other two are drawn as outlines. */
 .lens-word {
   display: block;
@@ -169,15 +168,13 @@ body {
   transition: color 0.35s ease;
 }
 [data-lens="ai-tech"] .lens-word[data-part="ai-tech"],
-[data-lens="product"] .lens-word[data-part="product"],
-[data-lens="marketing"] .lens-word[data-part="marketing"] {
+[data-lens="product"] .lens-word[data-part="product"] {
   color: var(--fg);
   -webkit-text-stroke-color: transparent;
   transform: translateX(0.04em);
 }
 [data-lens="ai-tech"] .lens-word[data-part="ai-tech"] .stop,
-[data-lens="product"] .lens-word[data-part="product"] .stop,
-[data-lens="marketing"] .lens-word[data-part="marketing"] .stop {
+[data-lens="product"] .lens-word[data-part="product"] .stop {
   color: var(--accent-text);
 }
 
@@ -221,8 +218,7 @@ body {
   transition: opacity 0.3s ease;
 }
 [data-lens="ai-tech"] [data-lens-dim]:not([data-lens-dim~="ai-tech"]),
-[data-lens="product"] [data-lens-dim]:not([data-lens-dim~="product"]),
-[data-lens="marketing"] [data-lens-dim]:not([data-lens-dim~="marketing"]) {
+[data-lens="product"] [data-lens-dim]:not([data-lens-dim~="product"]) {
   opacity: 0.42;
 }
 

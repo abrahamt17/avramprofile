@@ -17,23 +17,20 @@ export const profile = {
 export const lenses: { id: Lens; label: string; short: string }[] = [
   { id: "ai-tech", label: "AI & Technology", short: "Build" },
   { id: "product", label: "Product & Engineering", short: "Plan" },
-  { id: "marketing", label: "Technical Marketing", short: "Explain" },
 ];
 
 /**
- * The headline is one sentence in three parts. Each lens lights up its part.
+ * The headline is one sentence in two parts. Each lens lights up its part.
  */
 export const headline: { lens: Lens; text: string }[] = [
-  { lens: "ai-tech", text: "I build with technology," },
-  { lens: "product", text: "think in products," },
-  { lens: "marketing", text: "and help turn complex ideas into useful solutions." },
+  { lens: "ai-tech", text: "I build with technology" },
+  { lens: "product", text: "and think in products." },
 ];
 
-/** The hero's three words. Each one is a lens. */
+/** The hero's two words. Each one is a lens. */
 export const verbs: { lens: Lens; word: string; line: string }[] = [
   { lens: "ai-tech", word: "Build", line: "I turn ideas into working products." },
   { lens: "product", word: "Plan", line: "I plan the product and lead the delivery." },
-  { lens: "marketing", word: "Explain", line: "I make complex technology easy to understand." },
 ];
 
 /**
@@ -52,8 +49,6 @@ export const intro: LensText = {
     "I build AI and software products end to end. I design how the product should work, build the first version myself, put AI where it actually helps, and test what I ship.",
   product:
     "I take a product from a problem to a working MVP. I frame the problem, write the plan, decide what is in and out of scope, coordinate the team, and build the hard parts myself.",
-  marketing:
-    "I understand products at the engineering level, so I can explain them plainly: what the product does, who it is for, why it matters, and what it does not do yet.",
 };
 
 export const story: { year: string; title: string; body: string }[] = [
@@ -92,7 +87,6 @@ export const about = {
     "Software engineering with TypeScript and React",
     "Product discovery and specification",
     "Technical project coordination",
-    "Explaining technical products clearly",
   ],
 };
 

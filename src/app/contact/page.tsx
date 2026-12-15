@@ -27,8 +27,7 @@ export default function ContactPage() {
         }
       >
         <p>
-          I am open to software and AI roles, associate product and project roles, and technical marketing roles
-          where it helps to understand the technology. A short message is enough.
+          I am open to software and AI roles, and associate product and project roles. A short message is enough.
         </p>
       </PageIntro>
 

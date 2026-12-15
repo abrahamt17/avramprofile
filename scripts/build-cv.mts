@@ -1,5 +1,5 @@
 /**
- * Generates the three CV PDFs in public/cv from src/content/cv.ts.
+ * Generates the two CV PDFs in public/cv from src/content/cv.ts.
  * Run with `npm run cv` (also runs before every build).
  *
  * The layout is deliberately plain so applicant tracking systems can read it:

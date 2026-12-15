@@ -12,7 +12,7 @@ import type { Lens } from "@/content/types";
 export type Theme = "light" | "dark";
 
 const EVENT = "prefs-change";
-const LENSES: Lens[] = ["ai-tech", "product", "marketing"];
+const LENSES: Lens[] = ["ai-tech", "product"];
 
 function subscribe(callback: () => void) {
   window.addEventListener(EVENT, callback);

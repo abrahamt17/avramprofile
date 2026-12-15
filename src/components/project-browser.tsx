@@ -8,7 +8,6 @@ const filters: { id: ProjectCategory | "all"; label: string }[] = [
   { id: "ai-tech", label: "AI & Technology" },
   { id: "product", label: "Product" },
   { id: "project-engineering", label: "Project / Engineering" },
-  { id: "technical-marketing", label: "Technical Communication" },
 ];
 
 /**

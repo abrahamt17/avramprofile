@@ -19,7 +19,7 @@ Open http://localhost:3000.
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Development server |
-| `npm run cv` | Regenerates the three CV PDFs in `public/cv` |
+| `npm run cv` | Regenerates the two CV PDFs in `public/cv` |
 | `npm run build` | Regenerates the PDFs, then builds for production |
 | `npm start` | Serves the production build |
 | `npm run lint` / `npm run typecheck` | Checks |
@@ -38,7 +38,7 @@ All text lives in `src/content`. Pages and PDFs read from it, so they cannot dri
 | `experience.ts` | The two roles. Organisation context is separate from personal bullets |
 | `projects.ts` | Case studies and additional projects, with built and planned features kept apart |
 | `skills.ts` | Skills, each with an evidence label and where it was used |
-| `cv.ts` | The three CV variants: order, emphasis and bullets |
+| `cv.ts` | The two CV variants: order, emphasis and bullets |
 | `types.ts` | The content model |
 
 Rules that keep the site honest:
@@ -52,7 +52,7 @@ To add a case study, add a project with `featured: true` in `projects.ts`. It ge
 
 ## How the site works
 
-- **Lens.** The visitor picks AI & Technology, Product & Engineering or Technical Marketing. The choice is
+- **Lens.** The visitor picks AI & Technology or Product & Engineering. The choice is
   stored on `<html data-lens>` and in `localStorage`; CSS shows the matching text, so nothing re-renders
   and the site works without JavaScript. See `src/components/lens.tsx` and the lens section of
   `src/app/globals.css`.

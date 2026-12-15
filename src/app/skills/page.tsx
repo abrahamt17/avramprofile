@@ -21,7 +21,7 @@ function reference(id: string): { label: string; href: string } | null {
 }
 
 /** What a product or project lead reads first comes first; tools come last. */
-const order = ["product", "ai", "marketing", "technical"];
+const order = ["product", "ai", "technical"];
 const groups = [...skillGroups].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 
 export default function SkillsPage() {

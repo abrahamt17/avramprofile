@@ -12,7 +12,7 @@ import { featuredProjects } from "@/content/projects";
 export default function Home() {
   return (
     <>
-      {/* ── Hero: three words and a face ── */}
+      {/* ── Hero: two words and a face ── */}
       <section className="relative overflow-hidden border-b border-line">
         <GridField />
         <div className="wrap relative pt-10 md:pt-16">

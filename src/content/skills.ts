@@ -54,18 +54,4 @@ export const skillGroups: SkillGroup[] = [
       { name: "Agile and Scrum fundamentals", evidence: "Currently developing", where: [] },
     ],
   },
-  {
-    id: "marketing",
-    title: "Technical marketing",
-    lens: "marketing",
-    intro: "A developing area, backed by project work rather than paid marketing roles.",
-    skills: [
-      { name: "Technical storytelling", evidence: "Used in project", where: ["agentcover", "aeromind"] },
-      { name: "Product positioning", evidence: "Used in project", where: ["agentcover", "aeromind"] },
-      { name: "Technical documentation", evidence: "Used in project", where: ["agentcover", "aeromind", "grievance-portal"] },
-      { name: "Competitive research", evidence: "Used in project", where: ["aeromind"] },
-      { name: "Go-to-market fundamentals", evidence: "Currently developing", where: [] },
-      { name: "Product launch planning", evidence: "Currently developing", where: [] },
-    ],
-  },
 ];

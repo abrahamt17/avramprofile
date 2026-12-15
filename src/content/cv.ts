@@ -4,7 +4,7 @@ import { getProject } from "./projects.ts";
 import type { CvEntry, CvVariant, Lens } from "./types.ts";
 
 /**
- * Three CVs, one source. Experience, education and project facts are pulled
+ * Two CVs, one source. Experience, education and project facts are pulled
  * from the same content the website uses; each variant only chooses the
  * order, the emphasis and the wording of its bullets.
  *
@@ -141,50 +141,6 @@ export const cvVariants: CvVariant[] = [
       { title: "Product", items: ["Problem framing", "Product specification", "Roadmapping", "Feature prioritisation", "Stakeholder mapping"] },
       { title: "Delivery", items: ["Scope definition", "Phased planning", "Technical documentation", "Risk and dependency tracking"] },
       { title: "Technical base", items: ["TypeScript", "React", "Next.js", "PostgreSQL", "LLM integration", "Automated testing"] },
-    ],
-  },
-  {
-    id: "marketing",
-    slug: "technical-marketing",
-    label: "Technical Marketing",
-    fileName: "Abraham_Tikuye_Technical_Marketing.pdf",
-    headline: "Technical Marketing Profile",
-    summary:
-      "Technically trained communicator with a software and AI background and Engineering Management studies. Understands products at the level of the code, and explains them plainly: what they do, who they are for, and what they do not do. Seeking an entry-level technical or product marketing role; marketing experience so far comes from his own products.",
-    suits: ["Technical marketing associate", "Product marketing associate", "Technical content or developer marketing", "Go-to-market associate"],
-    sections: [
-      {
-        title: "Positioning & communication work",
-        entries: [
-          projectEntry("agentcover", "marketing", [
-            "Defined the positioning: risk intelligence for AI agents, clearly distinct from being an insurer or broker.",
-            "Wrote the public site: home, how it works, about and security pages.",
-            "Explained an unfamiliar problem to a business audience before presenting any feature.",
-            "Built a demo preview with clearly labelled synthetic data so the product can be shown honestly.",
-          ]),
-          projectEntry("aeromind", "marketing", [
-            "Positioned a specialised product for two audiences: trainee pilots and aviation psychologists.",
-            "Reviewed existing aviation assessment tools and set a rule against 'first', 'only' or 'unique' claims.",
-            "Wrote careful product language for a sensitive domain: educational, not clinical.",
-          ]),
-          projectEntry("grievance-portal", "marketing", [
-            "Turned internal internship work into a public showcase with mock data and a clear written account of my contribution.",
-          ]),
-        ],
-      },
-      {
-        title: "Experience",
-        entries: experienceEntries([
-          "Designed and implemented the frontend for a grievance management workflow.",
-          "Documented the work for a public audience without exposing internal details.",
-        ]),
-      },
-      { title: "Education", entries: educationEntries(["perugia", "upt", "gondar"]) },
-    ],
-    skills: [
-      { title: "Communication", items: ["Technical storytelling", "Product positioning", "Technical documentation", "Competitive research"] },
-      { title: "Developing", items: ["Go-to-market fundamentals", "Product launch planning"] },
-      { title: "Technical literacy", items: ["TypeScript", "React", "Next.js", "LLM integration", "Databases", "APIs"] },
     ],
   },
 ];

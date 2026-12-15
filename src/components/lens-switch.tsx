@@ -3,7 +3,7 @@
 import { lenses, verbs } from "@/content/profile";
 import { setLens, useLens } from "@/lib/prefs";
 
-/** The hero: three giant words. Pressing one changes what the whole site puts first. */
+/** The hero: two giant words. Pressing one changes what the whole site puts first. */
 export function LensWords() {
   const active = useLens();
   return (
